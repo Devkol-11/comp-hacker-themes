@@ -24,7 +24,7 @@ ROOT = Path(__file__).parent
 THEMES = [
     dict(
         name="comp_green", label="comp_green", machine="phosphor", world="phosphor",
-        about="PHOSPHOR: a 1983 VT220 terminal in a dark room. Slate CRT glass, rolling refresh band, glow on the line you are editing",
+        about="PHOSPHOR: a 1983 DEC terminal in a dark room. Curved slate CRT glass with phosphor grain, a rolling refresh band, light on the line you are editing",
         chrome="#1f252d", bg="#262d36", raised="#323b47", line="#2e3743", guide="#36443f",
         id="#4cdc62",
         kw="#5dff7a", fn="#8dff9e", fnd="#c6ffce", ink="#7ee48c", prop="#9fe8aa",
@@ -32,9 +32,9 @@ THEMES = [
         punct="#5aae6c", param="#8ff5a3", self="#5dff7a",
         comment="#79b083", muted="#6f9c79",
         find="#6c9ce4", err="#ff7b7b", warn="#e5c76b",
-        fx=dict(fontFamily="'Glass TTY VT220', monospace", uiFontFamily="'Glass TTY VT220', monospace",
-                fontSize=20, lineHeight=1.35, letterSpacing=0, ligatures=False,
-                world=1, motion=True, glow=1, bleed=1, scanlines=0.08, vignette=0.4, boot=True, hud=True),
+        fx=dict(fontFamily="'VT323', monospace", uiFontFamily="'VT323', monospace",
+                fontSize=22, lineHeight=1.3, letterSpacing=0, ligatures=False, uiFontSize=17,
+                world=1, motion=True, glow=1, bleed=0, scanlines=0.12, vignette=0.4, boot=True, hud=True),
     ),
     dict(
         name="comp_blue", label="comp_blue", machine="nightwatch", world="nightsky",
@@ -66,7 +66,7 @@ THEMES = [
     ),
     dict(
         name="comp_red", label="comp_red", machine="breach", world="breach",
-        about="BREACH: a live intrusion. Hex dump rain, a scan laser, a glitching title bar",
+        about="BREACH: a live intrusion. Hex dump rain, an alert glow breathing at the edges, a glitching title bar",
         chrome="#080304", bg="#0e0608", raised="#22101a", line="#1a0b10", guide="#2e141b",
         id="#ff2f55",
         kw="#ff4566", fn="#ffd5dc", fnd="#fff0f2", ink="#f2909f", prop="#dc9eaa",
@@ -77,6 +77,34 @@ THEMES = [
         fx=dict(fontFamily="'Share Tech Mono', monospace", uiFontFamily="'Share Tech Mono', monospace",
                 fontSize=16, lineHeight=1.6, letterSpacing=0.2, ligatures=False,
                 world=1, motion=True, glow=0.6, bleed=0, scanlines=0.06, vignette=0.45, boot=True, hud=True),
+    ),
+    dict(
+        name="comp_violet", label="comp_violet", machine="nightcity", world="neonrain",
+        about="NEON RAIN: a city at night through a rain-streaked window. Out-of-focus neon drifting, two layers of rain",
+        chrome="#0a0512", bg="#100819", raised="#22123a", line="#1b0e2c", guide="#2e1a48",
+        id="#ff4fd8",
+        kw="#ff5ad9", fn="#f4c8ff", fnd="#fff0ff", ink="#d4aaff", prop="#c39cf0",
+        type="#7fe8ff", string="#ffb3dc", num="#ffd37a",
+        punct="#a06ac8", param="#e9c6ff", self="#ff5ad9",
+        comment="#9c7cbc", muted="#8f70b0",
+        find="#7fe8ff", err="#ff6b8b", warn="#ffd37a",
+        fx=dict(fontFamily="'Kode Mono', monospace", uiFontFamily="'Kode Mono', monospace",
+                fontSize=15, lineHeight=1.6, letterSpacing=0, ligatures=False,
+                world=1, motion=True, glow=0.6, bleed=0, scanlines=0, vignette=0.4, boot=True, hud=True),
+    ),
+    dict(
+        name="comp_teal", label="comp_teal", machine="recon", world="topo",
+        about="RECON: a drone reconnaissance map. Topographic contours panning underneath, a coordinate grid, breathing waypoints",
+        chrome="#020a09", bg="#04100e", raised="#0b2420", line="#081c18", guide="#123430",
+        id="#2de2c0",
+        kw="#2de2c0", fn="#b4fff0", fnd="#eafffb", ink="#8fd8c6", prop="#7fc6b6",
+        type="#6fd4ff", string="#c4f5a6", num="#ffcf6b",
+        punct="#4f9e8e", param="#c2f2e6", self="#2de2c0",
+        comment="#6fa898", muted="#64988a",
+        find="#ffcf6b", err="#ff7b7b", warn="#ffcf6b",
+        fx=dict(fontFamily="'Martian Mono', monospace", uiFontFamily="'Martian Mono', monospace",
+                fontSize=13.5, lineHeight=1.75, letterSpacing=0, ligatures=False,
+                world=1, motion=True, glow=0.6, bleed=0, scanlines=0, vignette=0.4, boot=True, hud=True),
     ),
 ]
 
@@ -115,12 +143,76 @@ def hexrain_svg(w, h, seed):
     return "".join(out)
 
 
+def grain_svg(w, h, seed):
+    """Static phosphor grain: fractal noise, desaturated, as a still texture (never animated)."""
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}">'
+            f'<filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="{seed}" stitchTiles="stitch"/>'
+            '<feColorMatrix type="saturate" values="0"/></filter>'
+            f'<rect width="{w}" height="{h}" filter="url(#g)" opacity=".55"/></svg>')
+
+
+def bokeh_svg(w, h, count, seed):
+    """Out-of-focus city lights: soft discs in neon pink, cyan, violet and sodium amber."""
+    rnd = random.Random(seed)
+    cols = ["#ff4fd8", "#7fe8ff", "#a77bff", "#ffb35a", "#ff6b9a"]
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}"><defs>']
+    for i, c in enumerate(cols):
+        out.append(f'<radialGradient id="b{i}"><stop offset="0" stop-color="{c}" stop-opacity=".9"/>'
+                   f'<stop offset=".55" stop-color="{c}" stop-opacity=".45"/><stop offset="1" stop-color="{c}" stop-opacity="0"/></radialGradient>')
+    out.append("</defs>")
+    for _ in range(count):
+        # Lights cluster low, like a street seen through the glass.
+        x, y = rnd.uniform(0, w), h * (0.35 + 0.65 * rnd.random() ** 0.6)
+        out.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{rnd.uniform(14, 60):.0f}" fill="url(#b{rnd.randrange(len(cols))})" '
+                   f'opacity="{rnd.uniform(0.25, 0.8):.2f}"/>')
+    out.append("</svg>")
+    return "".join(out)
+
+
+def rain_svg(w, h, count, seed, lmin, lmax, width, op):
+    """Slanted rain streaks; the tile repeats vertically so the layer can fall forever."""
+    rnd = random.Random(seed)
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" stroke-linecap="round">']
+    for _ in range(count):
+        x, y, l = rnd.uniform(0, w), rnd.uniform(0, h), rnd.uniform(lmin, lmax)
+        out.append(f'<line x1="{x:.0f}" y1="{y:.0f}" x2="{x - l * 0.18:.0f}" y2="{y + l:.0f}" stroke="#cfe6ff" '
+                   f'stroke-width="{width}" opacity="{rnd.uniform(op * 0.4, op):.2f}"/>')
+    out.append("</svg>")
+    return "".join(out)
+
+
+def topo_svg(w, h, seed):
+    """Contour lines around a few hills: nested closed curves with a wavy radius."""
+    import math
+    rnd = random.Random(seed)
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" fill="none" stroke="#2de2c0">']
+    for _ in range(7):
+        cx, cy, base = rnd.uniform(0, w), rnd.uniform(0, h), rnd.uniform(140, 320)
+        waves = [(rnd.randint(2, 6), rnd.uniform(0, 6.28), rnd.uniform(0.04, 0.14)) for _ in range(3)]
+        for k in range(1, 11):
+            r0 = base * k / 10
+            pts = []
+            for i in range(73):
+                a = i / 72 * 2 * math.pi
+                r = r0 * (1 + sum(amp * math.sin(f * a + ph + k * 0.25) for f, ph, amp in waves))
+                pts.append(f"{cx + r * math.cos(a):.1f},{cy + r * math.sin(a):.1f}")
+            width = 1.4 if k % 5 == 0 else 0.7  # every fifth line is an index contour
+            out.append(f'<polyline points="{" ".join(pts)}" stroke-width="{width}" opacity="{0.9 if k % 5 == 0 else 0.55}"/>')
+    out.append("</svg>")
+    return "".join(out)
+
+
 def write_worlds():
     d = ROOT / "worlds"
     d.mkdir(exist_ok=True)
     (d / "stars-far.svg").write_text(stars_svg(900, 700, 220, 7, 0.35, 0.9, False))
     (d / "stars-near.svg").write_text(stars_svg(1400, 1000, 46, 11, 0.8, 1.6, True))
     (d / "hexrain.svg").write_text(hexrain_svg(644, 990, 23))
+    (d / "grain.svg").write_text(grain_svg(240, 240, 5))
+    (d / "bokeh.svg").write_text(bokeh_svg(1600, 900, 70, 31))
+    (d / "rain-near.svg").write_text(rain_svg(500, 700, 70, 41, 40, 90, 1.2, 0.55))
+    (d / "rain-far.svg").write_text(rain_svg(400, 600, 160, 43, 14, 34, 0.7, 0.35))
+    (d / "topo.svg").write_text(topo_svg(1800, 1200, 53))
 
 
 CLEAR = "#00000000"
@@ -491,7 +583,7 @@ def write_manifest():
             "markdownDescription": (
                 f"Settings for **{p['name']}**: {p['about']}. List only the keys you want to change. "
                 "`world`: background strength 0 to 1 (0 = plain). `motion`: animate the world. `glow`: strength of the light on the line you are editing, 0 to 1. "
-                "`bleed`: px of same-colour spread that thickens thin pixel strokes (0 = off). `scanlines`, `vignette`: 0 to 1. `boot`: power-on flicker. `hud`: live session readout in the status bar."
+                "`uiFontSize`: interface text size in px (0 = VS Code's own). `bleed`: px of same-colour spread that thickens thin pixel strokes (0 = off). `scanlines`, `vignette`: 0 to 1. `boot`: power-on flicker. `hud`: live session readout in the status bar."
             ),
         }
     path.write_text(json.dumps(pkg, indent=2) + "\n")

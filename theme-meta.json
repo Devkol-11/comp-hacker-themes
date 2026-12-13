@@ -38,5 +38,25 @@
     "cursor": "#ffd5dc",
     "bg": "#0e0608",
     "chrome": "#080304"
+  },
+  "comp_violet": {
+    "key": "violet",
+    "machine": "nightcity",
+    "world": "neonrain",
+    "id": "#ff4fd8",
+    "ink": "#d4aaff",
+    "cursor": "#f4c8ff",
+    "bg": "#100819",
+    "chrome": "#0a0512"
+  },
+  "comp_teal": {
+    "key": "teal",
+    "machine": "recon",
+    "world": "topo",
+    "id": "#2de2c0",
+    "ink": "#8fd8c6",
+    "cursor": "#b4fff0",
+    "bg": "#04100e",
+    "chrome": "#020a09"
   }
 }

@@ -42,19 +42,18 @@ function phosphor(m, c, motion) {
 	const id = rgb(m.id);
 	return {
 		base: `radial-gradient(ellipse 120% 95% at 50% 42%, #29303a 0%, #222830 55%, #13171c 100%)`,
-		// Scanlines, glass sheen and the blue lens flare from the original reference.
+		// Scanlines, an even sheen across the glass, and the thin reflection a curved tube catches at its top edge.
 		l0: `${LAYER} inset: 0; background:
 			repeating-linear-gradient(to bottom, rgba(0,0,0,${n(c.scanlines)}) 0 1px, transparent 1px 3px),
-			radial-gradient(ellipse 45% 30% at 28% 18%, rgba(255,255,255,0.035), transparent 70%),
-			radial-gradient(ellipse 7% 6% at 0% 74%, rgba(235,245,255,0.5), transparent 100%),
-			radial-gradient(ellipse 34% 32% at 0% 74%, rgba(108,156,228,0.22), transparent 100%);`,
+			radial-gradient(ellipse 70% 16% at 50% 0%, rgba(210,255,220,0.05), transparent 100%),
+			radial-gradient(ellipse 55% 40% at 50% 38%, rgba(${id},0.035), transparent 100%);`,
 		// Rolling refresh band, the slow bar every CRT draws down the glass.
 		l1: `${LAYER} left: 0; right: 0; top: 0; height: 26vh; background: linear-gradient(to bottom, transparent,
 			rgba(${id},0.035) 40%, rgba(190,255,200,0.06) 50%, rgba(${id},0.035) 60%, transparent);
 			${motion ? 'animation: comp-roll 11s linear infinite;' : 'display: none;'}`,
-		// Flare streaks, faded out before they reach the code.
-		l2: `${LAYER} inset: 0; background: repeating-conic-gradient(from 25deg at 0% 74%, rgba(108,156,228,0.07) 0deg 0.35deg, transparent 0.35deg 17deg);
-			-webkit-mask-image: radial-gradient(ellipse 30% 40% at 0% 74%, #000, transparent);`,
+		// Phosphor grain (still, never animated) and the tube's darker curved corners.
+		l2: `${LAYER} inset: 0; opacity: 0.28; background: ${svg('grain.svg')} 0 0 / 240px 240px repeat;
+			box-shadow: inset 0 0 90px 30px rgba(0,0,0,0.45);`,
 		keyframes: `@keyframes comp-roll { from { transform: translateY(-30vh); } to { transform: translateY(110vh); } }`,
 	};
 }
@@ -126,23 +125,17 @@ function breach(m, c, motion) {
 	return {
 		base: `radial-gradient(ellipse 90% 60% at 50% 0%, #22091a 0%, #0e0608 55%, #060203 100%)`,
 		// Hex dump rain.
-		fade: 0.28,
+		fade: 0.6,
 		l0: `${LAYER} top: -990px; bottom: 0; left: 0; right: 0; will-change: transform;
 			background: ${svg('hexrain.svg')} 0 0 / 644px 990px repeat;
 			${motion ? 'animation: comp-rain 55s linear infinite;' : ''}`,
-		// Scan laser.
-		l1: motion
-			? `${LAYER} left: 0; right: 0; top: 0; height: 2px; opacity: 0;
-				background: linear-gradient(90deg, transparent, rgba(${id},0.5) 20%, rgba(255,140,160,0.8) 50%, rgba(${id},0.5) 80%, transparent);
-				box-shadow: 0 0 14px 2px rgba(${id},0.3); animation: comp-laser 10s ease-in-out infinite;`
-			: 'display: none;',
+		l1: 'display: none;',
 		// Intrusion alert breathing at the edges.
 		l2: `${LAYER} inset: 0; box-shadow: inset 0 0 140px rgba(${id},0.12);
 			background: repeating-linear-gradient(to bottom, rgba(0,0,0,${n(c.scanlines)}) 0 1px, transparent 1px 3px);
 			${motion ? 'animation: comp-alert 3.5s ease-in-out infinite alternate;' : ''}`,
 		keyframes: `
 @keyframes comp-rain { from { transform: translateY(0); } to { transform: translateY(990px); } }
-@keyframes comp-laser { 0% { opacity: 0; transform: translateY(-2vh); } 4% { opacity: 1; } 42% { opacity: 1; transform: translateY(101vh); } 43%, 100% { opacity: 0; transform: translateY(101vh); } }
 @keyframes comp-alert { from { opacity: 0.35; } to { opacity: 1; } }
 @keyframes comp-glitch {
 	0%, 91%, 93.5%, 100% { transform: none; text-shadow: none; }
@@ -153,7 +146,57 @@ function breach(m, c, motion) {
 	};
 }
 
-const WORLDS = { phosphor, nightsky, sonar, breach };
+function neonrain(m, c, motion) {
+	return {
+		base: `radial-gradient(ellipse 60% 45% at 18% 100%, rgba(255,79,216,0.16), transparent 70%),
+			radial-gradient(ellipse 55% 40% at 85% 100%, rgba(127,232,255,0.12), transparent 70%),
+			linear-gradient(to bottom, #130a24 0%, #0e071b 50%, #07040d 100%)`,
+		// Out-of-focus city lights drifting past the window.
+		fade: 0.5,
+		l0: `${LAYER} top: 0; bottom: 0; left: 0; right: -1600px; will-change: transform;
+			background: ${svg('bokeh.svg')} 0 0 / 1600px 100% repeat-x;
+			${motion ? 'animation: comp-bokeh 300s linear infinite;' : ''}`,
+		// Far rain: fine, slow. Near rain: longer streaks, a little faster. Both slant with the wind.
+		l1: `${LAYER} top: -600px; bottom: 0; left: 0; right: -120px; opacity: 0.7; will-change: transform;
+			background: ${svg('rain-far.svg')} 0 0 / 400px 600px repeat;
+			${motion ? 'animation: comp-rain-far 6s linear infinite;' : ''}`,
+		l2: `${LAYER} top: -700px; bottom: 0; left: 0; right: -140px; opacity: 0.8; will-change: transform;
+			background: ${svg('rain-near.svg')} 0 0 / 500px 700px repeat;
+			${motion ? 'animation: comp-rain-near 3.8s linear infinite;' : ''}`,
+		keyframes: `
+@keyframes comp-bokeh { from { transform: translateX(0); } to { transform: translateX(-1600px); } }
+@keyframes comp-rain-far { from { transform: translate(0, 0); } to { transform: translate(-108px, 600px); } }
+@keyframes comp-rain-near { from { transform: translate(0, 0); } to { transform: translate(-126px, 700px); } }`,
+	};
+}
+
+function topo(m, c, motion) {
+	const id = rgb(m.id);
+	const pin = (x, y) => `radial-gradient(circle 3px at ${x} ${y}, rgba(255,207,107,0.95), transparent),
+			radial-gradient(circle 16px at ${x} ${y}, transparent 11px, rgba(255,207,107,0.45) 12px, transparent 14px)`;
+	return {
+		base: `radial-gradient(ellipse 80% 70% at 50% 45%, #072420 0%, #04120f 55%, #020807 100%)`,
+		// Contour map panning underneath, like a drone's ground track.
+		fade: 0.26,
+		l0: `${LAYER} top: -1200px; left: -1800px; right: 0; bottom: 0; will-change: transform;
+			background: ${svg('topo.svg')} 0 0 / 1800px 1200px repeat;
+			${motion ? 'animation: comp-pan 900s linear infinite;' : ''}`,
+		// Coordinate grid: major lines every 120px, minor every 24px.
+		l1: `${LAYER} inset: 0; background:
+			linear-gradient(rgba(${id},0.07) 1px, transparent 1px) 0 0 / 100% 120px,
+			linear-gradient(90deg, rgba(${id},0.07) 1px, transparent 1px) 0 0 / 120px 100%,
+			linear-gradient(rgba(${id},0.025) 1px, transparent 1px) 0 0 / 100% 24px,
+			linear-gradient(90deg, rgba(${id},0.025) 1px, transparent 1px) 0 0 / 24px 100%;`,
+		// Waypoints that breathe slowly.
+		l2: `${LAYER} inset: 0; background: ${pin('62%', '30%')}, ${pin('84%', '64%')}, ${pin('70%', '86%')}, ${pin('91%', '22%')};
+			${motion ? 'animation: comp-breathe 6s ease-in-out infinite alternate;' : ''}`,
+		keyframes: `
+@keyframes comp-pan { from { transform: translate(0, 0); } to { transform: translate(1800px, 1200px); } }
+@keyframes comp-breathe { from { opacity: 0.35; } to { opacity: 1; } }`,
+	};
+}
+
+const WORLDS = { phosphor, nightsky, sonar, breach, neonrain, topo };
 
 // ---------- per-machine stylesheet ----------
 
@@ -169,6 +212,13 @@ function layer(theme, c) {
 	const css = [`\n/* ==== ${theme}: ${m.machine} ==== */`];
 	css.push(`${s} { font-family: ${c.uiFontFamily} !important; }`);
 	css.push(`${s} * { border-radius: 0 !important; }`);
+	// Pixel fonts with a small x-height (VT323) need a larger size to match VS Code's 13px interface text.
+	if (n(c.uiFontSize) > 0) {
+		// Only text nodes: sizing whole rows also enlarges file icons, which then overlap the names.
+		css.push(`${s} .monaco-list-row .label-name, ${s} .monaco-list-row .label-description, ${s} .tab .label-name,
+${s} .statusbar-item, ${s} .composite.title h2, ${s} .pane-header .title, ${s} .breadcrumbs-control .label-name,
+${s} .menubar-menu-button, ${s} .window-title { font-size: ${n(c.uiFontSize)}px !important; }`);
+	}
 	if (c.boot !== false && motion) css.push(`${s} { animation: comp-boot 0.9s ease-out 1; }`);
 
 	if (w) {

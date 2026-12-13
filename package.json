@@ -1,9 +1,9 @@
 {
   "name": "prime-stream-theme",
   "publisher": "devkol-local",
-  "displayName": "comp: four compromised machines",
-  "description": "Hacker themes where VS Code becomes the screen of a machine you broke into: animated worlds (CRT, night sky, sonar, intrusion), period fonts, session chrome",
-  "version": "3.1.0",
+  "displayName": "comp: six compromised machines",
+  "description": "VS Code themes with animated worlds behind your code: CRT terminal, night sky, sonar, intrusion feed, neon rain, recon map. Period fonts and session chrome.",
+  "version": "3.2.1",
   "engines": {
     "vscode": "^1.80.0"
   },
@@ -40,6 +40,16 @@
         "label": "comp_red",
         "uiTheme": "vs-dark",
         "path": "./themes/comp_red-color-theme.json"
+      },
+      {
+        "label": "comp_violet",
+        "uiTheme": "vs-dark",
+        "path": "./themes/comp_violet-color-theme.json"
+      },
+      {
+        "label": "comp_teal",
+        "uiTheme": "vs-dark",
+        "path": "./themes/comp_teal-color-theme.json"
       }
     ],
     "configuration": {
@@ -53,22 +63,23 @@
         "compThemes.green": {
           "type": "object",
           "default": {
-            "fontFamily": "'Glass TTY VT220', monospace",
-            "uiFontFamily": "'Glass TTY VT220', monospace",
-            "fontSize": 20,
-            "lineHeight": 1.35,
+            "fontFamily": "'VT323', monospace",
+            "uiFontFamily": "'VT323', monospace",
+            "fontSize": 22,
+            "lineHeight": 1.3,
             "letterSpacing": 0,
             "ligatures": false,
+            "uiFontSize": 17,
             "world": 1,
             "motion": true,
             "glow": 1,
-            "bleed": 1,
-            "scanlines": 0.08,
+            "bleed": 0,
+            "scanlines": 0.12,
             "vignette": 0.4,
             "boot": true,
             "hud": true
           },
-          "markdownDescription": "Settings for **comp_green**: PHOSPHOR: a 1983 VT220 terminal in a dark room. Slate CRT glass, rolling refresh band, glow on the line you are editing. List only the keys you want to change. `world`: background strength 0 to 1 (0 = plain). `motion`: animate the world. `glow`: strength of the light on the line you are editing, 0 to 1. `bleed`: px of same-colour spread that thickens thin pixel strokes (0 = off). `scanlines`, `vignette`: 0 to 1. `boot`: power-on flicker. `hud`: live session readout in the status bar."
+          "markdownDescription": "Settings for **comp_green**: PHOSPHOR: a 1983 DEC terminal in a dark room. Curved slate CRT glass with phosphor grain, a rolling refresh band, light on the line you are editing. List only the keys you want to change. `world`: background strength 0 to 1 (0 = plain). `motion`: animate the world. `glow`: strength of the light on the line you are editing, 0 to 1. `uiFontSize`: interface text size in px (0 = VS Code's own). `bleed`: px of same-colour spread that thickens thin pixel strokes (0 = off). `scanlines`, `vignette`: 0 to 1. `boot`: power-on flicker. `hud`: live session readout in the status bar."
         },
         "compThemes.blue": {
           "type": "object",
@@ -88,7 +99,7 @@
             "boot": true,
             "hud": true
           },
-          "markdownDescription": "Settings for **comp_blue**: NIGHTWATCH: an observatory uplink at 3am. Drifting stars, twinkling stars, a faint Milky Way, a rare shooting star. List only the keys you want to change. `world`: background strength 0 to 1 (0 = plain). `motion`: animate the world. `glow`: strength of the light on the line you are editing, 0 to 1. `bleed`: px of same-colour spread that thickens thin pixel strokes (0 = off). `scanlines`, `vignette`: 0 to 1. `boot`: power-on flicker. `hud`: live session readout in the status bar."
+          "markdownDescription": "Settings for **comp_blue**: NIGHTWATCH: an observatory uplink at 3am. Drifting stars, twinkling stars, a faint Milky Way, a rare shooting star. List only the keys you want to change. `world`: background strength 0 to 1 (0 = plain). `motion`: animate the world. `glow`: strength of the light on the line you are editing, 0 to 1. `uiFontSize`: interface text size in px (0 = VS Code's own). `bleed`: px of same-colour spread that thickens thin pixel strokes (0 = off). `scanlines`, `vignette`: 0 to 1. `boot`: power-on flicker. `hud`: live session readout in the status bar."
         },
         "compThemes.amber": {
           "type": "object",
@@ -108,7 +119,7 @@
             "boot": true,
             "hud": true
           },
-          "markdownDescription": "Settings for **comp_amber**: SONAR: a submarine contact console. Range rings, a slow sweep arm, contacts that ping. List only the keys you want to change. `world`: background strength 0 to 1 (0 = plain). `motion`: animate the world. `glow`: strength of the light on the line you are editing, 0 to 1. `bleed`: px of same-colour spread that thickens thin pixel strokes (0 = off). `scanlines`, `vignette`: 0 to 1. `boot`: power-on flicker. `hud`: live session readout in the status bar."
+          "markdownDescription": "Settings for **comp_amber**: SONAR: a submarine contact console. Range rings, a slow sweep arm, contacts that ping. List only the keys you want to change. `world`: background strength 0 to 1 (0 = plain). `motion`: animate the world. `glow`: strength of the light on the line you are editing, 0 to 1. `uiFontSize`: interface text size in px (0 = VS Code's own). `bleed`: px of same-colour spread that thickens thin pixel strokes (0 = off). `scanlines`, `vignette`: 0 to 1. `boot`: power-on flicker. `hud`: live session readout in the status bar."
         },
         "compThemes.red": {
           "type": "object",
@@ -128,7 +139,47 @@
             "boot": true,
             "hud": true
           },
-          "markdownDescription": "Settings for **comp_red**: BREACH: a live intrusion. Hex dump rain, a scan laser, a glitching title bar. List only the keys you want to change. `world`: background strength 0 to 1 (0 = plain). `motion`: animate the world. `glow`: strength of the light on the line you are editing, 0 to 1. `bleed`: px of same-colour spread that thickens thin pixel strokes (0 = off). `scanlines`, `vignette`: 0 to 1. `boot`: power-on flicker. `hud`: live session readout in the status bar."
+          "markdownDescription": "Settings for **comp_red**: BREACH: a live intrusion. Hex dump rain, an alert glow breathing at the edges, a glitching title bar. List only the keys you want to change. `world`: background strength 0 to 1 (0 = plain). `motion`: animate the world. `glow`: strength of the light on the line you are editing, 0 to 1. `uiFontSize`: interface text size in px (0 = VS Code's own). `bleed`: px of same-colour spread that thickens thin pixel strokes (0 = off). `scanlines`, `vignette`: 0 to 1. `boot`: power-on flicker. `hud`: live session readout in the status bar."
+        },
+        "compThemes.violet": {
+          "type": "object",
+          "default": {
+            "fontFamily": "'Kode Mono', monospace",
+            "uiFontFamily": "'Kode Mono', monospace",
+            "fontSize": 15,
+            "lineHeight": 1.6,
+            "letterSpacing": 0,
+            "ligatures": false,
+            "world": 1,
+            "motion": true,
+            "glow": 0.6,
+            "bleed": 0,
+            "scanlines": 0,
+            "vignette": 0.4,
+            "boot": true,
+            "hud": true
+          },
+          "markdownDescription": "Settings for **comp_violet**: NEON RAIN: a city at night through a rain-streaked window. Out-of-focus neon drifting, two layers of rain. List only the keys you want to change. `world`: background strength 0 to 1 (0 = plain). `motion`: animate the world. `glow`: strength of the light on the line you are editing, 0 to 1. `uiFontSize`: interface text size in px (0 = VS Code's own). `bleed`: px of same-colour spread that thickens thin pixel strokes (0 = off). `scanlines`, `vignette`: 0 to 1. `boot`: power-on flicker. `hud`: live session readout in the status bar."
+        },
+        "compThemes.teal": {
+          "type": "object",
+          "default": {
+            "fontFamily": "'Martian Mono', monospace",
+            "uiFontFamily": "'Martian Mono', monospace",
+            "fontSize": 13.5,
+            "lineHeight": 1.75,
+            "letterSpacing": 0,
+            "ligatures": false,
+            "world": 1,
+            "motion": true,
+            "glow": 0.6,
+            "bleed": 0,
+            "scanlines": 0,
+            "vignette": 0.4,
+            "boot": true,
+            "hud": true
+          },
+          "markdownDescription": "Settings for **comp_teal**: RECON: a drone reconnaissance map. Topographic contours panning underneath, a coordinate grid, breathing waypoints. List only the keys you want to change. `world`: background strength 0 to 1 (0 = plain). `motion`: animate the world. `glow`: strength of the light on the line you are editing, 0 to 1. `uiFontSize`: interface text size in px (0 = VS Code's own). `bleed`: px of same-colour spread that thickens thin pixel strokes (0 = off). `scanlines`, `vignette`: 0 to 1. `boot`: power-on flicker. `hud`: live session readout in the status bar."
         }
       }
     }
