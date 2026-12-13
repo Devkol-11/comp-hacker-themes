@@ -1,9 +1,9 @@
 {
   "name": "prime-stream-theme",
   "publisher": "devkol-local",
-  "displayName": "Prime Stream Theme Pack",
-  "description": "Personal dark themes: Prime Stream plus four comp hacker themes (green, blue, amber, red) with terminal fonts and CRT effects",
-  "version": "2.1.0",
+  "displayName": "comp: four compromised machines",
+  "description": "Hacker themes where VS Code becomes the screen of a machine you broke into: animated worlds (CRT, night sky, sonar, intrusion), period fonts, session chrome",
+  "version": "3.0.1",
   "engines": {
     "vscode": "^1.80.0"
   },
@@ -53,78 +53,82 @@
         "compThemes.green": {
           "type": "object",
           "default": {
-            "fontFamily": "'IBM Plex Mono', 'JetBrains Mono', monospace",
-            "uiFontFamily": "'Glass TTY VT220', 'IBM Plex Mono', monospace",
-            "fontSize": 15,
-            "lineHeight": 1.6,
+            "fontFamily": "'Glass TTY VT220', monospace",
+            "uiFontFamily": "'Glass TTY VT220', monospace",
+            "fontSize": 20,
+            "lineHeight": 1.35,
             "letterSpacing": 0,
             "ligatures": false,
-            "glow": 0,
-            "glowStrength": 35,
-            "scanlines": 0.12,
-            "vignette": 0.3,
-            "flare": 0.22,
-            "grid": 0,
-            "flicker": false
+            "world": 1,
+            "motion": true,
+            "glow": 1,
+            "bleed": 1,
+            "scanlines": 0.08,
+            "vignette": 0.4,
+            "boot": true,
+            "hud": true
           },
-          "markdownDescription": "Settings for **comp_green**: Green CRT terminal on a slate screen, blue lens flare (from t1). List only the keys you want to change. `glow`: halo size in px (0 = off). `glowStrength`: halo opacity in %. `scanlines`, `vignette`, `flare`, `grid`: 0 to 1. `flicker`: true/false. `ligatures`: true/false."
+          "markdownDescription": "Settings for **comp_green**: PHOSPHOR: a 1983 VT220 terminal in a dark room. Slate CRT glass, rolling refresh band, glow on the line you are editing. List only the keys you want to change. `world`: background strength 0 to 1 (0 = plain). `motion`: animate the world. `glow`: strength of the light on the line you are editing, 0 to 1. `bleed`: px of same-colour spread that thickens thin pixel strokes (0 = off). `scanlines`, `vignette`: 0 to 1. `boot`: power-on flicker. `hud`: live session readout in the status bar."
         },
         "compThemes.blue": {
           "type": "object",
           "default": {
-            "fontFamily": "'Ubuntu Mono', monospace",
-            "uiFontFamily": "'Ubuntu Mono', monospace",
-            "fontSize": 17,
-            "lineHeight": 1.55,
-            "letterSpacing": 0.2,
+            "fontFamily": "'Departure Mono', monospace",
+            "uiFontFamily": "'Departure Mono', monospace",
+            "fontSize": 15,
+            "lineHeight": 1.65,
+            "letterSpacing": 0,
             "ligatures": false,
-            "glow": 0,
-            "glowStrength": 35,
+            "world": 1,
+            "motion": true,
+            "glow": 0.6,
+            "bleed": 0,
             "scanlines": 0,
-            "vignette": 0.3,
-            "flare": 0,
-            "grid": 0.05,
-            "flicker": false
+            "vignette": 0.35,
+            "boot": true,
+            "hud": true
           },
-          "markdownDescription": "Settings for **comp_blue**: Cyan and blue code floating in a navy void (from t2). List only the keys you want to change. `glow`: halo size in px (0 = off). `glowStrength`: halo opacity in %. `scanlines`, `vignette`, `flare`, `grid`: 0 to 1. `flicker`: true/false. `ligatures`: true/false."
+          "markdownDescription": "Settings for **comp_blue**: NIGHTWATCH: an observatory uplink at 3am. Drifting stars, twinkling stars, a faint Milky Way, a rare shooting star. List only the keys you want to change. `world`: background strength 0 to 1 (0 = plain). `motion`: animate the world. `glow`: strength of the light on the line you are editing, 0 to 1. `bleed`: px of same-colour spread that thickens thin pixel strokes (0 = off). `scanlines`, `vignette`: 0 to 1. `boot`: power-on flicker. `hud`: live session readout in the status bar."
         },
         "compThemes.amber": {
           "type": "object",
           "default": {
-            "fontFamily": "'Space Mono', 'IBM Plex Mono', monospace",
-            "uiFontFamily": "'Space Mono', monospace",
-            "fontSize": 14,
-            "lineHeight": 1.7,
+            "fontFamily": "'PxPlus IBM VGA 9x16', monospace",
+            "uiFontFamily": "'PxPlus IBM VGA 9x16', monospace",
+            "fontSize": 16,
+            "lineHeight": 1.5,
             "letterSpacing": 0,
             "ligatures": false,
-            "glow": 0,
-            "glowStrength": 35,
-            "scanlines": 0.14,
-            "vignette": 0.35,
-            "flare": 0,
-            "grid": 0,
-            "flicker": false
+            "world": 1,
+            "motion": true,
+            "glow": 0.6,
+            "bleed": 0,
+            "scanlines": 0.12,
+            "vignette": 0.45,
+            "boot": true,
+            "hud": true
           },
-          "markdownDescription": "Settings for **comp_amber**: Amber phosphor terminal on warm black, like an IBM 5151 monitor. List only the keys you want to change. `glow`: halo size in px (0 = off). `glowStrength`: halo opacity in %. `scanlines`, `vignette`, `flare`, `grid`: 0 to 1. `flicker`: true/false. `ligatures`: true/false."
+          "markdownDescription": "Settings for **comp_amber**: SONAR: a submarine contact console. Range rings, a slow sweep arm, contacts that ping. List only the keys you want to change. `world`: background strength 0 to 1 (0 = plain). `motion`: animate the world. `glow`: strength of the light on the line you are editing, 0 to 1. `bleed`: px of same-colour spread that thickens thin pixel strokes (0 = off). `scanlines`, `vignette`: 0 to 1. `boot`: power-on flicker. `hud`: live session readout in the status bar."
         },
         "compThemes.red": {
           "type": "object",
           "default": {
-            "fontFamily": "'JetBrains Mono', 'IBM Plex Mono', monospace",
-            "uiFontFamily": "'JetBrains Mono', monospace",
-            "fontSize": 15,
+            "fontFamily": "'Share Tech Mono', monospace",
+            "uiFontFamily": "'Share Tech Mono', monospace",
+            "fontSize": 16,
             "lineHeight": 1.6,
-            "letterSpacing": 0,
+            "letterSpacing": 0.2,
             "ligatures": false,
-            "glow": 0,
-            "glowStrength": 35,
-            "scanlines": 0.08,
-            "vignette": 0.35,
-            "flare": 0,
-            "grid": 0,
-            "flicker": false
+            "world": 1,
+            "motion": true,
+            "glow": 0.6,
+            "bleed": 0,
+            "scanlines": 0.06,
+            "vignette": 0.45,
+            "boot": true,
+            "hud": true
           },
-          "markdownDescription": "Settings for **comp_red**: Red-team console: crimson on near-black. List only the keys you want to change. `glow`: halo size in px (0 = off). `glowStrength`: halo opacity in %. `scanlines`, `vignette`, `flare`, `grid`: 0 to 1. `flicker`: true/false. `ligatures`: true/false."
+          "markdownDescription": "Settings for **comp_red**: BREACH: a live intrusion. Hex dump rain, a scan laser, a glitching title bar. List only the keys you want to change. `world`: background strength 0 to 1 (0 = plain). `motion`: animate the world. `glow`: strength of the light on the line you are editing, 0 to 1. `bleed`: px of same-colour spread that thickens thin pixel strokes (0 = off). `scanlines`, `vignette`: 0 to 1. `boot`: power-on flicker. `hud`: live session readout in the status bar."
         }
       }
     }

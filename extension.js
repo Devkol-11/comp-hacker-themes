@@ -21,8 +21,8 @@ function owned(c) {
 		'terminal.integrated.lineHeight': 1.2,
 		'terminal.integrated.cursorStyle': 'block',
 		'terminal.integrated.cursorBlinking': true,
-		// The DOM renderer lets the terminal glow too; the GPU renderer draws to a canvas CSS cannot touch.
-		'terminal.integrated.gpuAcceleration': c.glow > 0 ? 'off' : 'auto',
+		// The DOM renderer has a see-through background, so the world shows behind the terminal too.
+		'terminal.integrated.gpuAcceleration': c.world === 0 ? 'auto' : 'off',
 	};
 }
 
@@ -94,7 +94,33 @@ async function refresh(ctx) {
 	}
 }
 
+// Session readout in the status bar: real uptime and keystrokes since this window opened.
+function startHud(ctx) {
+	const item = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Left, -1000);
+	const started = Date.now();
+	let keys = 0;
+	const pad = (v) => String(v).padStart(2, '0');
+	const render = () => {
+		const cfg = vscode.workspace.getConfiguration();
+		const m = META[cfg.get('workbench.colorTheme')];
+		if (!m || cfg.get(`compThemes.${m.key}`).hud === false) return item.hide();
+		const t = Math.floor((Date.now() - started) / 1000);
+		item.text = `[up ${pad(Math.floor(t / 3600))}:${pad(Math.floor(t / 60) % 60)}:${pad(t % 60)}] [keys ${keys}]`;
+		item.tooltip = `${m.machine}: time since this window opened, and characters typed`;
+		item.show();
+	};
+	const timer = setInterval(render, 1000);
+	ctx.subscriptions.push(item, { dispose: () => clearInterval(timer) },
+		vscode.workspace.onDidChangeTextDocument((e) => {
+			if (e.document.uri.scheme === 'file' || e.document.uri.scheme === 'untitled') {
+				for (const ch of e.contentChanges) keys += Math.max(ch.text.length, ch.rangeLength ? 1 : 0);
+			}
+		}));
+	render();
+}
+
 function activate(ctx) {
+	startHud(ctx);
 	ctx.subscriptions.push(
 		vscode.window.onDidChangeActiveColorTheme(() => refresh(ctx)),
 		vscode.workspace.onDidChangeConfiguration((e) => {

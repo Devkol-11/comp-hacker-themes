@@ -1,26 +1,42 @@
 {
   "comp_green": {
     "key": "green",
+    "machine": "phosphor",
+    "world": "phosphor",
     "id": "#4cdc62",
-    "cursor": "#8dff9c",
-    "light": "108,156,228"
+    "ink": "#7ee48c",
+    "cursor": "#8dff9e",
+    "bg": "#262d36",
+    "chrome": "#1f252d"
   },
   "comp_blue": {
     "key": "blue",
-    "id": "#35a6ec",
-    "cursor": "#8fdcff",
-    "light": "40,110,200"
+    "machine": "nightwatch",
+    "world": "nightsky",
+    "id": "#5aa9ff",
+    "ink": "#a9c4ec",
+    "cursor": "#e4efff",
+    "bg": "#050b1e",
+    "chrome": "#030716"
   },
   "comp_amber": {
     "key": "amber",
+    "machine": "sonar",
+    "world": "sonar",
     "id": "#ffb000",
-    "cursor": "#ffd27a",
-    "light": "255,176,0"
+    "ink": "#ecbe68",
+    "cursor": "#ffe0a0",
+    "bg": "#110c06",
+    "chrome": "#0a0703"
   },
   "comp_red": {
     "key": "red",
-    "id": "#ff3b5c",
-    "cursor": "#ff9aae",
-    "light": "255,59,92"
+    "machine": "breach",
+    "world": "breach",
+    "id": "#ff2f55",
+    "ink": "#f2909f",
+    "cursor": "#ffd5dc",
+    "bg": "#0e0608",
+    "chrome": "#080304"
   }
 }
