@@ -46,7 +46,7 @@ THEMES = [
         punct="#6a88b8", param="#c9dcfb", self="#5aa9ff",
         comment="#6f88b4", muted="#6680aa",
         find="#5aa9ff", err="#ff7b8f", warn="#ffe3a0",
-        fx=dict(fontFamily="'Departure Mono', monospace", uiFontFamily="'Departure Mono', monospace",
+        fx=dict(fontFamily="'B612 Mono', monospace", uiFontFamily="'B612 Mono', monospace",
                 fontSize=15, lineHeight=1.65, letterSpacing=0, ligatures=False,
                 world=1, motion=True, glow=0.6, bleed=0, scanlines=0, vignette=0.35, boot=True, hud=True),
     ),

@@ -18,10 +18,10 @@ GF=https://raw.githubusercontent.com/google/fonts/main/ofl
 get "$GF/vt323/VT323-Regular.ttf" VT323-Regular.ttf
 cp "$TMP/VT323-Regular.ttf" "$DEST/"
 
-# comp_blue: Departure Mono (SIL OFL 1.1)
-get https://github.com/rektdeckard/departure-mono/releases/download/v1.500/DepartureMono-1.500.zip departure.zip
-unzip -qo "$TMP/departure.zip" -d "$TMP/departure"
-find "$TMP/departure" -name 'DepartureMono-Regular.otf' -exec cp {} "$DEST/" \;
+# comp_blue: B612 Mono, designed for Airbus cockpit displays (SIL OFL 1.1)
+get "$GF/b612mono/B612Mono-Regular.ttf" B612Mono-Regular.ttf
+get "$GF/b612mono/B612Mono-Bold.ttf" B612Mono-Bold.ttf
+cp "$TMP/B612Mono-Regular.ttf" "$TMP/B612Mono-Bold.ttf" "$DEST/"
 
 # comp_amber: PxPlus IBM VGA 9x16 from the Ultimate Oldschool PC Font Pack by VileR (CC BY-SA 4.0)
 get https://int10h.org/oldschool-pc-fonts/download/oldschool_pc_font_pack_v2.2_win.zip oldschool.zip

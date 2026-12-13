@@ -3,7 +3,7 @@
   "publisher": "devkol-local",
   "displayName": "comp: six compromised machines",
   "description": "VS Code themes with animated worlds behind your code: CRT terminal, night sky, sonar, intrusion feed, neon rain, recon map. Period fonts and session chrome.",
-  "version": "3.2.1",
+  "version": "3.2.2",
   "engines": {
     "vscode": "^1.80.0"
   },
@@ -84,8 +84,8 @@
         "compThemes.blue": {
           "type": "object",
           "default": {
-            "fontFamily": "'Departure Mono', monospace",
-            "uiFontFamily": "'Departure Mono', monospace",
+            "fontFamily": "'B612 Mono', monospace",
+            "uiFontFamily": "'B612 Mono', monospace",
             "fontSize": 15,
             "lineHeight": 1.65,
             "letterSpacing": 0,

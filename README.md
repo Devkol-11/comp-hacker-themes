@@ -16,7 +16,7 @@ Six VS Code themes that turn the editor into the screen of a machine you have br
 | Theme | Machine | What lives behind the code | Typeface |
 |---|---|---|---|
 | `comp_green` | PHOSPHOR, a 1983 DEC terminal in a dark room | Curved slate CRT glass with phosphor grain, scanlines, a slow refresh band rolling down the screen. The glow sits on the line you are editing, not on every letter. | VT323 |
-| `comp_blue` | NIGHTWATCH, an observatory uplink at 3am | A night sky: two layers of drifting stars, twinkling, a faint Milky Way, a rare shooting star | Departure Mono |
+| `comp_blue` | NIGHTWATCH, an observatory uplink at 3am | A night sky: two layers of drifting stars, twinkling, a faint Milky Way, a rare shooting star | B612 Mono |
 | `comp_amber` | SONAR, a submarine contact console | Range rings, a crosshair, a sweep arm with a fading wake, contacts that ping | PxPlus IBM VGA 9x16 |
 | `comp_red` | BREACH, a live intrusion | Falling hex-dump rain, an alert glow breathing at the edges, the title bar glitching now and then | Share Tech Mono |
 | `comp_violet` | NEON RAIN, a city at night through a wet window | Out-of-focus neon lights drifting past, two layers of rain falling at different speeds | Kode Mono |
@@ -138,7 +138,7 @@ How the pieces fit together is described in [ARCHITECTURE.md](ARCHITECTURE.md). 
 
 ## Credits
 
-- Departure Mono by Helena Zhang, SIL Open Font License 1.1
+- B612 Mono by Intactile Design for Airbus, SIL Open Font License 1.1
 - PxPlus IBM VGA 9x16 from the Ultimate Oldschool PC Font Pack by VileR, CC BY-SA 4.0
 - Share Tech Mono by Carrois Apostrophe, SIL Open Font License 1.1
 - VT323 by Peter Hull, SIL Open Font License 1.1

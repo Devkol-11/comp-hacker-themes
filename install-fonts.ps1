@@ -26,10 +26,9 @@ $gf = 'https://raw.githubusercontent.com/google/fonts/main/ofl'
 # comp_green: VT323 (SIL OFL 1.1)
 Install-Font 'VT323' (Get-File "$gf/vt323/VT323-Regular.ttf" 'VT323-Regular.ttf')
 
-# comp_blue: Departure Mono (SIL OFL 1.1)
-$zip = Get-File 'https://github.com/rektdeckard/departure-mono/releases/download/v1.500/DepartureMono-1.500.zip' 'departure.zip'
-Expand-Archive -Force $zip "$tmp\departure"
-Install-Font 'Departure Mono' (Get-ChildItem -Recurse "$tmp\departure" -Filter 'DepartureMono-Regular.otf' | Select-Object -First 1).FullName
+# comp_blue: B612 Mono, designed for Airbus cockpit displays (SIL OFL 1.1)
+Install-Font 'B612 Mono' (Get-File "$gf/b612mono/B612Mono-Regular.ttf" 'B612Mono-Regular.ttf')
+Install-Font 'B612 Mono Bold' (Get-File "$gf/b612mono/B612Mono-Bold.ttf" 'B612Mono-Bold.ttf')
 
 # comp_amber: PxPlus IBM VGA 9x16 from the Ultimate Oldschool PC Font Pack by VileR (CC BY-SA 4.0)
 $zip = Get-File 'https://int10h.org/oldschool-pc-fonts/download/oldschool_pc_font_pack_v2.2_win.zip' 'oldschool.zip'
