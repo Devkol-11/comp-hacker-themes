@@ -103,16 +103,16 @@ function sonar(m, c, motion) {
 			linear-gradient(transparent calc(72% - 0.5px), rgba(${id},0.07) calc(72% - 0.5px), rgba(${id},0.07) calc(72% + 0.5px), transparent calc(72% + 0.5px));`,
 		// The sweep arm with its fading trail, leading edge brightest.
 		l1: `${LAYER} width: 200vmax; height: 200vmax; left: calc(78vw - 100vmax); top: calc(72vh - 100vmax); border-radius: 50%;
-			background: conic-gradient(from 0deg, transparent 0deg 280deg, rgba(${id},0.05) 330deg, rgba(${id},0.20) 359deg, rgba(255,214,120,0.35) 360deg);
+			background: conic-gradient(from 0deg, transparent 0deg 280deg, rgba(${id},0.035) 330deg, rgba(${id},0.13) 359deg, rgba(255,214,120,0.22) 360deg);
 			-webkit-mask-image: radial-gradient(circle, #000 0%, #000 22%, transparent 42%);
 			${motion ? 'animation: comp-sweep 9s linear infinite;' : ''}`,
 		// Contacts that ping.
 		l2: `${LAYER} inset: 0; background:
-			radial-gradient(circle 4px at 63% 44%, rgba(255,210,120,0.9), transparent),
-			radial-gradient(circle 18px at 63% 44%, rgba(${id},0.18), transparent),
-			radial-gradient(circle 3px at 88% 58%, rgba(255,210,120,0.8), transparent),
-			radial-gradient(circle 14px at 88% 58%, rgba(${id},0.15), transparent),
-			radial-gradient(circle 3px at 71% 88%, rgba(255,210,120,0.7), transparent);
+			radial-gradient(circle 4px at 63% 44%, rgba(255,210,120,0.65), transparent),
+			radial-gradient(circle 18px at 63% 44%, rgba(${id},0.12), transparent),
+			radial-gradient(circle 3px at 88% 58%, rgba(255,210,120,0.55), transparent),
+			radial-gradient(circle 14px at 88% 58%, rgba(${id},0.10), transparent),
+			radial-gradient(circle 3px at 71% 88%, rgba(255,210,120,0.5), transparent);
 			${motion ? 'animation: comp-ping 9s ease-out infinite;' : ''}`,
 		keyframes: `
 @keyframes comp-sweep { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
@@ -148,19 +148,19 @@ function breach(m, c, motion) {
 
 function neonrain(m, c, motion) {
 	return {
-		base: `radial-gradient(ellipse 60% 45% at 18% 100%, rgba(255,79,216,0.16), transparent 70%),
-			radial-gradient(ellipse 55% 40% at 85% 100%, rgba(127,232,255,0.12), transparent 70%),
+		base: `radial-gradient(ellipse 60% 45% at 18% 100%, rgba(255,79,216,0.11), transparent 70%),
+			radial-gradient(ellipse 55% 40% at 85% 100%, rgba(127,232,255,0.08), transparent 70%),
 			linear-gradient(to bottom, #130a24 0%, #0e071b 50%, #07040d 100%)`,
 		// Out-of-focus city lights drifting past the window.
-		fade: 0.5,
+		fade: 0.34,
 		l0: `${LAYER} top: 0; bottom: 0; left: 0; right: -1600px; will-change: transform;
 			background: ${svg('bokeh.svg')} 0 0 / 1600px 100% repeat-x;
 			${motion ? 'animation: comp-bokeh 300s linear infinite;' : ''}`,
 		// Far rain: fine, slow. Near rain: longer streaks, a little faster. Both slant with the wind.
-		l1: `${LAYER} top: -600px; bottom: 0; left: 0; right: -120px; opacity: 0.7; will-change: transform;
+		l1: `${LAYER} top: -600px; bottom: 0; left: 0; right: -120px; opacity: 0.5; will-change: transform;
 			background: ${svg('rain-far.svg')} 0 0 / 400px 600px repeat;
 			${motion ? 'animation: comp-rain-far 6s linear infinite;' : ''}`,
-		l2: `${LAYER} top: -700px; bottom: 0; left: 0; right: -140px; opacity: 0.8; will-change: transform;
+		l2: `${LAYER} top: -700px; bottom: 0; left: 0; right: -140px; opacity: 0.55; will-change: transform;
 			background: ${svg('rain-near.svg')} 0 0 / 500px 700px repeat;
 			${motion ? 'animation: comp-rain-near 3.8s linear infinite;' : ''}`,
 		keyframes: `
