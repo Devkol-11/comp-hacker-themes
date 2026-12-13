@@ -1,87 +1,134 @@
-# comp hacker themes
+# comp
 
-Four dark VS Code themes with a terminal / CRT feel that stay comfortable for a full day of coding, plus the original **Prime Stream** theme.
+Four VS Code themes that turn the editor into the screen of a machine you have broken into. Each machine has its own world living behind your code, its own period typeface, and a session prompt where the product labels used to be.
 
-| Theme | Feel | Code font |
-|---|---|---|
-| **comp_green** | Green phosphor on a slate CRT screen, soft blue lens flare | IBM Plex Mono (UI in Glass TTY VT220) |
-| **comp_blue** | Cyan and blue code in a navy void | Ubuntu Mono |
-| **comp_amber** | Amber phosphor on warm black, like an IBM 5151 monitor | Space Mono |
-| **comp_red** | Red-team console, crimson on near-black | JetBrains Mono |
+| | |
+|---|---|
+| ![PHOSPHOR](screenshots/comp_green.gif) | ![NIGHTWATCH](screenshots/comp_blue.gif) |
+| **comp_green**: PHOSPHOR | **comp_blue**: NIGHTWATCH |
+| ![SONAR](screenshots/comp_amber.gif) | ![BREACH](screenshots/comp_red.gif) |
+| **comp_amber**: SONAR | **comp_red**: BREACH |
 
-![comp_green](screenshots/comp_green.png)
-![comp_blue](screenshots/comp_blue.png)
-![comp_amber](screenshots/comp_amber.png)
-![comp_red](screenshots/comp_red.png)
+## The machines
 
-## The formula: phosphor + signal colours
+| Theme | Machine | What lives behind the code | Typeface |
+|---|---|---|---|
+| `comp_green` | PHOSPHOR, a 1983 VT220 terminal in a dark room | Slate CRT glass, scanlines, a slow refresh band rolling down the screen, a blue lens flare. The glow sits on the line you are editing, not on every letter. | Glass TTY VT220 |
+| `comp_blue` | NIGHTWATCH, an observatory uplink at 3am | A night sky: two layers of drifting stars, twinkling, a faint Milky Way, a rare shooting star | Departure Mono |
+| `comp_amber` | SONAR, a submarine contact console | Range rings, a crosshair, a sweep arm with a fading wake, contacts that ping | PxPlus IBM VGA 9x16 |
+| `comp_red` | BREACH, a live intrusion | Falling hex-dump rain, a scan laser, the title bar glitching now and then | Share Tech Mono |
 
-Built after studying how Tokyo Night, Rosé Pine, One Dark Pro and Ayu separate code:
+The pack also includes **Prime Stream**, a plain dark theme with no effects.
 
-1. **One seamless surface.** Chrome is one shade darker than the editor and has no borders, so the window reads as a single screen.
-2. **One identity hue** per theme carries the hacker look: keywords, functions, the cursor, active tab and selection bars.
-3. **Three signal hues** give literals their own colour: strings, numbers, types.
-4. **Calm neutral ink** for plain variables, so the eye lands on meaning first.
-5. **Style marks meaning:**
-   - *italic*: comments, parameters, `this`/`self`, built-ins (`console`, `Math`), interfaces
-   - **bold**: declarations of functions, methods and classes
-   - underline: mutable variables (Rust, C#) and links
-   - ~~strikethrough~~: deprecated code
-6. **Effects never draw over a letter.** Scanlines and grid sit behind the text; vignette and flare stay at the edges. Glow is off by default.
-7. **Terminal touches:** block cursor, `>` on the active line number and active tab, `>_` in the status bar, inverse-video selection in lists, square corners.
+## How it differs from a normal theme
 
-Every text colour is checked against WCAG 4.5:1 contrast by `build.py` (the build fails otherwise).
+Most themes change colours and stop there. comp treats the whole window as one screen:
+
+- **A world behind the code.** The panels are made see-through and the world is drawn on a layer below every panel, so it can never sit on top of a letter.
+- **Period typefaces.** Each machine sets its own code and interface font, and puts yours back when you switch to another theme.
+- **Ink instead of rainbow syntax.** Code uses one hue family per machine; keywords, functions, strings and numbers differ by tint and brightness. Mutable variables are underlined, deprecated code is struck through.
+- **A session, not a product.** The status bar shows `root@<machine>:~$` and a live `[up 00:12:44] [keys 1204]` readout of this window's uptime and typing. The sidebar shows `~/explorer` and `./outline`, the active tab and line number get a `>` prompt, and the window flickers on like a CRT when the theme starts.
+- **Readable first.** Every text colour passes a 4.5:1 contrast check against its background (the build fails if one doesn't), and all motion is slow, sits behind the text, and stops if your system asks for reduced motion.
 
 ## Install
 
-1. Fonts (free, per-user, no admin): `powershell -ExecutionPolicy Bypass -File install-fonts.ps1`
-2. Package and install the extension:
-   ```sh
-   npx @vscode/vsce package --allow-missing-repository --skip-license
-   code --install-extension prime-stream-theme-*.vsix
-   ```
-3. Restart VS Code, then `Ctrl+K Ctrl+T` and pick a comp theme.
+You need VS Code 1.80 or newer. The effects were built and tested on Windows 11 with VS Code 1.150.
 
-## Customise
+### 1. Install the fonts
 
-Settings (`Ctrl+,`, search "comp"). Each theme has its own group (`compThemes.green`, `.blue`, `.amber`, `.red`); list only the keys you change:
+- **Windows** (no admin needed): `powershell -ExecutionPolicy Bypass -File install-fonts.ps1`
+- **macOS or Linux**: `sh install-fonts.sh`
+
+### 2. Install the extension
+
+Download `prime-stream-theme-<version>.vsix` from the [latest release](https://github.com/Devkol-11/comp-hacker-themes/releases/latest), then:
+
+```sh
+code --install-extension prime-stream-theme-3.1.0.vsix
+```
+
+Or build it yourself; see [Build from source](#build-from-source).
+
+### 3. Pick a machine
+
+Restart VS Code, press `Ctrl+K Ctrl+T` (`Cmd+K Cmd+T` on macOS) and choose `comp_green`, `comp_blue`, `comp_amber` or `comp_red`. When asked, click **Reload** so the world appears.
+
+### About the "installation appears to be corrupt" warning
+
+VS Code has no setting for backgrounds or animation, so the extension adds one marked line to VS Code's own `workbench.html` that loads the generated effects stylesheet. VS Code notices the changed file and shows "Your Code installation appears to be corrupt". This is expected: click the gear on the notification and choose **Don't show again**. After a VS Code update the line is gone; the extension adds it back on the next start and asks you to reload.
+
+### macOS and Linux: let VS Code change its own files
+
+The extension needs write access to VS Code's install folder. If the effects don't appear, give your user ownership of it:
+
+```sh
+# macOS
+sudo chown -R "$(whoami)" "/Applications/Visual Studio Code.app/Contents/Resources/app/out"
+# Linux (deb / rpm installs)
+sudo chown -R "$(whoami)" /usr/share/code
+```
+
+Snap and Flatpak installs are read-only. The colours and fonts still work there; the worlds and animation do not.
+
+### Other editors
+
+VSCodium, Cursor and Windsurf install VSIX files the same way (`codium --install-extension ...`, `cursor --install-extension ...`). The themes and fonts work in any of them. The effects patch looks for the workbench file in the editor's own install folder; it has only been tested in VS Code, so a fork that moved that file will show the themes without the world.
+
+## Settings
+
+Open Settings (`Ctrl+,`) and search for **comp**. Each machine has its own group, `compThemes.green`, `compThemes.blue`, `compThemes.amber` and `compThemes.red`. List only the keys you want to change:
 
 ```jsonc
-"compThemes.green": { "fontSize": 16, "scanlines": 0, "glow": 3 }
+"compThemes.blue": { "fontSize": 16, "motion": false },
+"compThemes.green": { "glow": 0.4, "scanlines": 0 }
 ```
 
 | Key | What it does |
 |---|---|
 | `fontFamily`, `uiFontFamily` | Code font and interface font |
 | `fontSize`, `lineHeight`, `letterSpacing`, `ligatures` | Code typography |
-| `glow`, `glowStrength` | Text glow size in px (0 = off) and strength in % |
-| `scanlines`, `grid` | Background texture, 0 to 1 |
-| `vignette`, `flare` | Edge darkening and lens flare, 0 to 1 |
-| `flicker` | Subtle CRT flicker (respects reduced-motion) |
+| `world` | Background strength from 0 (plain colour) to 1 |
+| `motion` | Animate the world (`true` / `false`) |
+| `glow` | Light on the line you are editing, 0 to 1 |
+| `bleed` | Pixels of same-colour spread that thickens thin pixel-font strokes |
+| `scanlines`, `vignette` | CRT scanlines and dark edges, 0 to 1 |
+| `boot` | Power-on flicker when the theme starts |
+| `hud` | The `[up] [keys]` readout in the status bar |
 
-`compThemes.effects: false` removes all CSS effects.
+`compThemes.effects: false` removes the effects line from VS Code and leaves plain colour themes.
 
-While a comp theme is active it manages the editor and terminal font, cursor, ligature and line-highlight settings. Your own values come back when you switch to another theme.
+While a comp theme is active it manages your editor and terminal font, cursor, ligature and line-highlight settings. Your own values come back when you switch to any other theme.
 
-To change colours: edit the palettes in `build.py`, run `python build.py`, then repackage.
+## Uninstall
 
-## How the effects work
+1. Set `"compThemes.effects": false` and reload the window. This removes the line from VS Code's `workbench.html`.
+2. Switch to another theme, so your own font settings are restored.
+3. Uninstall the extension.
 
-VS Code has no setting for text glow or overlays, so the extension adds one marked `<link>` line to VS Code's `workbench.html` that loads a generated `comp-fx.css` (the same approach as Synthwave '84's glow). It re-adds the line after VS Code updates and asks for a reload.
+If you uninstall first, the leftover line is harmless (it only styles comp themes) and disappears at the next VS Code update.
 
-- VS Code then says "Your Code installation appears to be corrupt". That's expected: dismiss it with the gear icon, then "Don't show again".
-- Before uninstalling the extension, set `compThemes.effects` to `false` and reload, so the line is removed.
+## Build from source
 
-## Files
+You need Python 3 and Node.js.
 
-| File | Purpose |
-|---|---|
-| `build.py` | The four palettes; writes `themes/*.json`, `theme-meta.json` and the theme/settings list in `package.json`; checks contrast |
-| `fx.js` | Builds the CSS effects and adds/removes the `workbench.html` line |
-| `extension.js` | Swaps fonts on theme change, keeps the CSS in sync with settings |
-| `test.js` | `node test.js`: the patch is reversible byte-for-byte, every theme gets CSS and settings |
-| `install-fonts.ps1` | Downloads and installs the free fonts |
+```sh
+python build.py   # writes themes/, worlds/, theme-meta.json and the settings in package.json; checks contrast
+node test.js      # checks the patch is reversible and every machine gets its CSS
+npx @vscode/vsce package
+code --install-extension prime-stream-theme-*.vsix
+```
 
-## Font licences
+How the pieces fit together is described in [ARCHITECTURE.md](ARCHITECTURE.md). To add a machine of your own, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Glass TTY VT220 (public domain), IBM Plex Mono, JetBrains Mono, Space Mono (SIL Open Font License), Ubuntu Mono (Ubuntu Font Licence). The fonts are downloaded from their official sources by `install-fonts.ps1` and are not stored in this repo.
+## Credits
+
+- Glass TTY VT220 by Viacheslav Slavinsky, public domain
+- Departure Mono by Helena Zhang, SIL Open Font License 1.1
+- PxPlus IBM VGA 9x16 from the Ultimate Oldschool PC Font Pack by VileR, CC BY-SA 4.0
+- Share Tech Mono by Carrois Apostrophe, SIL Open Font License 1.1
+
+The fonts are downloaded from their official sources by the install scripts and are not stored in this repository.
+
+## License
+
+MIT, see [LICENSE](LICENSE).

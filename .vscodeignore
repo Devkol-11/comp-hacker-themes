@@ -5,4 +5,7 @@ fonts/**
 screenshots/**
 *.vsix
 install-fonts.ps1
+install-fonts.sh
+ARCHITECTURE.md
+CONTRIBUTING.md
 .gitignore

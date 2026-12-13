@@ -3,7 +3,7 @@
   "publisher": "devkol-local",
   "displayName": "comp: four compromised machines",
   "description": "Hacker themes where VS Code becomes the screen of a machine you broke into: animated worlds (CRT, night sky, sonar, intrusion), period fonts, session chrome",
-  "version": "3.0.1",
+  "version": "3.1.0",
   "engines": {
     "vscode": "^1.80.0"
   },
@@ -136,5 +136,7 @@
   "repository": {
     "type": "git",
     "url": "https://github.com/Devkol-11/comp-hacker-themes.git"
-  }
+  },
+  "license": "MIT",
+  "author": "Collins Bethel"
 }
