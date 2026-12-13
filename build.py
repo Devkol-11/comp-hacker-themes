@@ -104,13 +104,13 @@ def hexrain_svg(w, h, seed):
     """Columns of hex bytes for the BREACH feed; each column has a brighter head."""
     rnd = random.Random(seed)
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" '
-           'font-family="Share Tech Mono, Consolas, monospace" font-size="13">']
+           'font-family="Share Tech Mono, Consolas, monospace" font-size="11">']
     for x in range(10, w, 46):
         head = rnd.randrange(0, h, 22)
         for y in range(16, h, 22):
             d = (head - y) % h
             op = 0.9 if d < 22 else max(0.08, 0.6 - d / h)
-            out.append(f'<text x="{x}" y="{y}" fill="#ff2f55" opacity="{op:.2f}">{rnd.randrange(256):02X}</text>')
+            out.append(f'<text x="{x}" y="{y}" fill="#b8173a" opacity="{op:.2f}">{rnd.randrange(256):02X}</text>')
     out.append("</svg>")
     return "".join(out)
 

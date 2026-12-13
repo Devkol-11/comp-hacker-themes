@@ -66,9 +66,11 @@ function nightsky(m, c, motion) {
 			radial-gradient(ellipse 50% 40% at 12% 92%, rgba(30,110,200,0.12), transparent 70%),
 			linear-gradient(to bottom, #081236 0%, #050b1e 48%, #02050e 100%)`,
 		// Far stars drift slowly; near stars twinkle and drift slower still (parallax).
-		l0: `${LAYER} inset: 0; background: ${svg('stars-far.svg')} 0 0 / 900px 700px repeat;
+		l0: `${LAYER} top: 0; bottom: 0; left: 0; right: -900px; will-change: transform;
+			background: ${svg('stars-far.svg')} 0 0 / 900px 700px repeat;
 			${motion ? 'animation: comp-drift-far 420s linear infinite;' : ''}`,
-		l1: `${LAYER} inset: 0; background: ${svg('stars-near.svg')} 0 0 / 1400px 1000px repeat;
+		l1: `${LAYER} top: 0; bottom: 0; left: 0; right: -1400px; will-change: transform, opacity;
+			background: ${svg('stars-near.svg')} 0 0 / 1400px 1000px repeat;
 			${motion ? 'animation: comp-twinkle 5.5s ease-in-out infinite alternate, comp-drift-near 900s linear infinite;' : ''}`,
 		// A rare shooting star.
 		l2: motion
@@ -77,8 +79,8 @@ function nightsky(m, c, motion) {
 				box-shadow: 0 0 8px rgba(190,215,255,0.6); animation: comp-shoot 19s linear infinite 4s;`
 			: 'display: none;',
 		keyframes: `
-@keyframes comp-drift-far { from { background-position: 0 0; } to { background-position: -900px 0; } }
-@keyframes comp-drift-near { from { background-position: 0 0; } to { background-position: -1400px 0; } }
+@keyframes comp-drift-far { from { transform: translateX(0); } to { transform: translateX(-900px); } }
+@keyframes comp-drift-near { from { transform: translateX(0); } to { transform: translateX(-1400px); } }
 @keyframes comp-twinkle { from { opacity: 1; } to { opacity: 0.45; } }
 @keyframes comp-shoot {
 	0% { opacity: 0; transform: translate(0, 0) rotate(154deg); }
@@ -124,10 +126,9 @@ function breach(m, c, motion) {
 	return {
 		base: `radial-gradient(ellipse 90% 60% at 50% 0%, #22091a 0%, #0e0608 55%, #060203 100%)`,
 		// Hex dump rain.
-		fade: 0.5,
-		l0: `${LAYER} inset: 0; background: ${svg('hexrain.svg')} 0 0 / 644px 990px repeat,
-			repeating-linear-gradient(to bottom, rgba(0,0,0,${n(c.scanlines)}) 0 1px, transparent 1px 3px);
-			-webkit-mask-image: linear-gradient(to bottom, #000, rgba(0,0,0,0.25));
+		fade: 0.28,
+		l0: `${LAYER} top: -990px; bottom: 0; left: 0; right: 0; will-change: transform;
+			background: ${svg('hexrain.svg')} 0 0 / 644px 990px repeat;
 			${motion ? 'animation: comp-rain 55s linear infinite;' : ''}`,
 		// Scan laser.
 		l1: motion
@@ -137,9 +138,10 @@ function breach(m, c, motion) {
 			: 'display: none;',
 		// Intrusion alert breathing at the edges.
 		l2: `${LAYER} inset: 0; box-shadow: inset 0 0 140px rgba(${id},0.12);
+			background: repeating-linear-gradient(to bottom, rgba(0,0,0,${n(c.scanlines)}) 0 1px, transparent 1px 3px);
 			${motion ? 'animation: comp-alert 3.5s ease-in-out infinite alternate;' : ''}`,
 		keyframes: `
-@keyframes comp-rain { from { background-position: 0 0, 0 0; } to { background-position: 0 990px, 0 0; } }
+@keyframes comp-rain { from { transform: translateY(0); } to { transform: translateY(990px); } }
 @keyframes comp-laser { 0% { opacity: 0; transform: translateY(-2vh); } 4% { opacity: 1; } 42% { opacity: 1; transform: translateY(101vh); } 43%, 100% { opacity: 0; transform: translateY(101vh); } }
 @keyframes comp-alert { from { opacity: 0.35; } to { opacity: 1; } }
 @keyframes comp-glitch {
