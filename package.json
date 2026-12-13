@@ -1,0 +1,136 @@
+{
+  "name": "prime-stream-theme",
+  "publisher": "devkol-local",
+  "displayName": "Prime Stream Theme Pack",
+  "description": "Personal dark themes: Prime Stream plus four comp hacker themes (green, blue, amber, red) with terminal fonts and CRT effects",
+  "version": "2.1.0",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Prime Stream (Reconstructed)",
+        "uiTheme": "vs-dark",
+        "path": "./themes/prime-stream-color-theme.json"
+      },
+      {
+        "label": "comp_green",
+        "uiTheme": "vs-dark",
+        "path": "./themes/comp_green-color-theme.json"
+      },
+      {
+        "label": "comp_blue",
+        "uiTheme": "vs-dark",
+        "path": "./themes/comp_blue-color-theme.json"
+      },
+      {
+        "label": "comp_amber",
+        "uiTheme": "vs-dark",
+        "path": "./themes/comp_amber-color-theme.json"
+      },
+      {
+        "label": "comp_red",
+        "uiTheme": "vs-dark",
+        "path": "./themes/comp_red-color-theme.json"
+      }
+    ],
+    "configuration": {
+      "title": "Comp hacker themes",
+      "properties": {
+        "compThemes.effects": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Turn the CSS layer on or off: glow, scanlines, vignette, lens flare and grid. It works by adding one marked line to VS Code's `workbench.html`. Turning this off removes that line. VS Code may then say the installation is corrupt; that warning is expected and can be dismissed."
+        },
+        "compThemes.green": {
+          "type": "object",
+          "default": {
+            "fontFamily": "'IBM Plex Mono', 'JetBrains Mono', monospace",
+            "uiFontFamily": "'Glass TTY VT220', 'IBM Plex Mono', monospace",
+            "fontSize": 15,
+            "lineHeight": 1.6,
+            "letterSpacing": 0,
+            "ligatures": false,
+            "glow": 0,
+            "glowStrength": 35,
+            "scanlines": 0.12,
+            "vignette": 0.3,
+            "flare": 0.22,
+            "grid": 0,
+            "flicker": false
+          },
+          "markdownDescription": "Settings for **comp_green**: Green CRT terminal on a slate screen, blue lens flare (from t1). List only the keys you want to change. `glow`: halo size in px (0 = off). `glowStrength`: halo opacity in %. `scanlines`, `vignette`, `flare`, `grid`: 0 to 1. `flicker`: true/false. `ligatures`: true/false."
+        },
+        "compThemes.blue": {
+          "type": "object",
+          "default": {
+            "fontFamily": "'Ubuntu Mono', monospace",
+            "uiFontFamily": "'Ubuntu Mono', monospace",
+            "fontSize": 17,
+            "lineHeight": 1.55,
+            "letterSpacing": 0.2,
+            "ligatures": false,
+            "glow": 0,
+            "glowStrength": 35,
+            "scanlines": 0,
+            "vignette": 0.3,
+            "flare": 0,
+            "grid": 0.05,
+            "flicker": false
+          },
+          "markdownDescription": "Settings for **comp_blue**: Cyan and blue code floating in a navy void (from t2). List only the keys you want to change. `glow`: halo size in px (0 = off). `glowStrength`: halo opacity in %. `scanlines`, `vignette`, `flare`, `grid`: 0 to 1. `flicker`: true/false. `ligatures`: true/false."
+        },
+        "compThemes.amber": {
+          "type": "object",
+          "default": {
+            "fontFamily": "'Space Mono', 'IBM Plex Mono', monospace",
+            "uiFontFamily": "'Space Mono', monospace",
+            "fontSize": 14,
+            "lineHeight": 1.7,
+            "letterSpacing": 0,
+            "ligatures": false,
+            "glow": 0,
+            "glowStrength": 35,
+            "scanlines": 0.14,
+            "vignette": 0.35,
+            "flare": 0,
+            "grid": 0,
+            "flicker": false
+          },
+          "markdownDescription": "Settings for **comp_amber**: Amber phosphor terminal on warm black, like an IBM 5151 monitor. List only the keys you want to change. `glow`: halo size in px (0 = off). `glowStrength`: halo opacity in %. `scanlines`, `vignette`, `flare`, `grid`: 0 to 1. `flicker`: true/false. `ligatures`: true/false."
+        },
+        "compThemes.red": {
+          "type": "object",
+          "default": {
+            "fontFamily": "'JetBrains Mono', 'IBM Plex Mono', monospace",
+            "uiFontFamily": "'JetBrains Mono', monospace",
+            "fontSize": 15,
+            "lineHeight": 1.6,
+            "letterSpacing": 0,
+            "ligatures": false,
+            "glow": 0,
+            "glowStrength": 35,
+            "scanlines": 0.08,
+            "vignette": 0.35,
+            "flare": 0,
+            "grid": 0,
+            "flicker": false
+          },
+          "markdownDescription": "Settings for **comp_red**: Red-team console: crimson on near-black. List only the keys you want to change. `glow`: halo size in px (0 = off). `glowStrength`: halo opacity in %. `scanlines`, `vignette`, `flare`, `grid`: 0 to 1. `flicker`: true/false. `ligatures`: true/false."
+        }
+      }
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Devkol-11/comp-hacker-themes.git"
+  }
+}

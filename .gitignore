@@ -1,0 +1,4 @@
+*.vsix
+backup/
+fonts/
+node_modules/

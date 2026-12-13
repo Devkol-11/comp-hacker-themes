@@ -1,0 +1,26 @@
+{
+  "comp_green": {
+    "key": "green",
+    "id": "#4cdc62",
+    "cursor": "#8dff9c",
+    "light": "108,156,228"
+  },
+  "comp_blue": {
+    "key": "blue",
+    "id": "#35a6ec",
+    "cursor": "#8fdcff",
+    "light": "40,110,200"
+  },
+  "comp_amber": {
+    "key": "amber",
+    "id": "#ffb000",
+    "cursor": "#ffd27a",
+    "light": "255,176,0"
+  },
+  "comp_red": {
+    "key": "red",
+    "id": "#ff3b5c",
+    "cursor": "#ff9aae",
+    "light": "255,59,92"
+  }
+}

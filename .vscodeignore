@@ -1,0 +1,8 @@
+build.py
+test.js
+backup/**
+fonts/**
+screenshots/**
+*.vsix
+install-fonts.ps1
+.gitignore
