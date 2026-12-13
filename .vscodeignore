@@ -9,3 +9,7 @@ install-fonts.sh
 ARCHITECTURE.md
 CONTRIBUTING.md
 .gitignore
+tools/**
+references/**
+CLAUDE.md
+__pycache__/**

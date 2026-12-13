@@ -1,6 +1,6 @@
 # Architecture
 
-comp is a VS Code extension made of two halves: **colour themes** (static JSON, the part every theme has) and an **effects layer** (a generated stylesheet that VS Code has no official way to load). One Python script is the single source for both.
+comp is a VS Code extension (six machines) made of two halves: **colour themes** (static JSON, the part every theme has) and an **effects layer** (a generated stylesheet that VS Code has no official way to load). One Python script is the single source for both.
 
 ```
 build.py ──────────────┬─► themes/<name>-color-theme.json   colours, syntax ink   (VS Code loads these)
@@ -33,6 +33,8 @@ fx.js (pure functions, also used by test.js)
 | `themes/` | Generated colour themes (plus the hand-made Prime Stream theme). |
 | `worlds/` | Generated SVG artwork embedded into the CSS as data URIs. |
 | `install-fonts.ps1`, `install-fonts.sh` | Download the fonts from their official sources and install them for the current user. |
+| `tools/palette.py` | Reference images in `references/<world>/` to a readable machine palette (median-cut colour clusters, background and accent detection, lightness lifted to 4.5:1). `tools/test_palette.py` checks it. |
+| `CLAUDE.md` | The recipe a coding agent follows to turn reference images into a world. |
 
 ## How a world is drawn
 

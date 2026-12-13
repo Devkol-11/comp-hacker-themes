@@ -2,3 +2,6 @@
 backup/
 fonts/
 node_modules/
+__pycache__/
+# Reference images usually belong to someone else: keep them local.
+references/*/

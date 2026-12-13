@@ -1,6 +1,6 @@
 # comp
 
-Four VS Code themes that turn the editor into the screen of a machine you have broken into. Each machine has its own world living behind your code, its own period typeface, and a session prompt where the product labels used to be.
+Six VS Code themes that turn the editor into the screen of a machine you have broken into, and a kit for building your own from reference images. Each machine has its own world living behind your code, its own period typeface, and a session prompt where the product labels used to be.
 
 | | |
 |---|---|
@@ -8,15 +8,19 @@ Four VS Code themes that turn the editor into the screen of a machine you have b
 | **comp_green**: PHOSPHOR | **comp_blue**: NIGHTWATCH |
 | ![SONAR](screenshots/comp_amber.gif) | ![BREACH](screenshots/comp_red.gif) |
 | **comp_amber**: SONAR | **comp_red**: BREACH |
+| ![NEON RAIN](screenshots/comp_violet.gif) | ![RECON](screenshots/comp_teal.gif) |
+| **comp_violet**: NEON RAIN | **comp_teal**: RECON |
 
 ## The machines
 
 | Theme | Machine | What lives behind the code | Typeface |
 |---|---|---|---|
-| `comp_green` | PHOSPHOR, a 1983 VT220 terminal in a dark room | Slate CRT glass, scanlines, a slow refresh band rolling down the screen, a blue lens flare. The glow sits on the line you are editing, not on every letter. | Glass TTY VT220 |
+| `comp_green` | PHOSPHOR, a 1983 DEC terminal in a dark room | Curved slate CRT glass with phosphor grain, scanlines, a slow refresh band rolling down the screen. The glow sits on the line you are editing, not on every letter. | VT323 |
 | `comp_blue` | NIGHTWATCH, an observatory uplink at 3am | A night sky: two layers of drifting stars, twinkling, a faint Milky Way, a rare shooting star | Departure Mono |
 | `comp_amber` | SONAR, a submarine contact console | Range rings, a crosshair, a sweep arm with a fading wake, contacts that ping | PxPlus IBM VGA 9x16 |
-| `comp_red` | BREACH, a live intrusion | Falling hex-dump rain, a scan laser, the title bar glitching now and then | Share Tech Mono |
+| `comp_red` | BREACH, a live intrusion | Falling hex-dump rain, an alert glow breathing at the edges, the title bar glitching now and then | Share Tech Mono |
+| `comp_violet` | NEON RAIN, a city at night through a wet window | Out-of-focus neon lights drifting past, two layers of rain falling at different speeds | Kode Mono |
+| `comp_teal` | RECON, a drone reconnaissance map | Topographic contour lines panning slowly underneath, a coordinate grid, waypoints that breathe | Martian Mono |
 
 The pack also includes **Prime Stream**, a plain dark theme with no effects.
 
@@ -51,7 +55,7 @@ Or build it yourself; see [Build from source](#build-from-source).
 
 ### 3. Pick a machine
 
-Restart VS Code, press `Ctrl+K Ctrl+T` (`Cmd+K Cmd+T` on macOS) and choose `comp_green`, `comp_blue`, `comp_amber` or `comp_red`. When asked, click **Reload** so the world appears.
+Restart VS Code, press `Ctrl+K Ctrl+T` (`Cmd+K Cmd+T` on macOS) and choose a `comp_` theme. When asked, click **Reload** so the world appears.
 
 ### About the "installation appears to be corrupt" warning
 
@@ -76,7 +80,7 @@ VSCodium, Cursor and Windsurf install VSIX files the same way (`codium --install
 
 ## Settings
 
-Open Settings (`Ctrl+,`) and search for **comp**. Each machine has its own group, `compThemes.green`, `compThemes.blue`, `compThemes.amber` and `compThemes.red`. List only the keys you want to change:
+Open Settings (`Ctrl+,`) and search for **comp**. Each machine has its own group: `compThemes.green`, `.blue`, `.amber`, `.red`, `.violet` and `.teal`. List only the keys you want to change:
 
 ```jsonc
 "compThemes.blue": { "fontSize": 16, "motion": false },
@@ -87,6 +91,7 @@ Open Settings (`Ctrl+,`) and search for **comp**. Each machine has its own group
 |---|---|
 | `fontFamily`, `uiFontFamily` | Code font and interface font |
 | `fontSize`, `lineHeight`, `letterSpacing`, `ligatures` | Code typography |
+| `uiFontSize` | Interface text size in px, for pixel fonts that draw small (0 = VS Code's own size) |
 | `world` | Background strength from 0 (plain colour) to 1 |
 | `motion` | Animate the world (`true` / `false`) |
 | `glow` | Light on the line you are editing, 0 to 1 |
@@ -98,6 +103,16 @@ Open Settings (`Ctrl+,`) and search for **comp**. Each machine has its own group
 `compThemes.effects: false` removes the effects line from VS Code and leaves plain colour themes.
 
 While a comp theme is active it manages your editor and terminal font, cursor, ligature and line-highlight settings. Your own values come back when you switch to any other theme.
+
+## Build your own world from reference images
+
+Drop a few images that share a mood (Pinterest pins, film stills, photos) into `references/<world>/`, then:
+
+```sh
+python tools/palette.py references/<world> --name comp_<colour> --machine <name>
+```
+
+You get a readable palette taken from the images, ready to paste into `build.py`. Then ask a coding agent such as Claude Code to *"build a comp world from references/<world>"*; [`CLAUDE.md`](CLAUDE.md) is the recipe it follows: reading the light, structure and implied motion of the images, mapping them onto the background layers, and proving the result in a real VS Code window. Details in [`references/README.md`](references/README.md).
 
 ## Uninstall
 
@@ -114,6 +129,7 @@ You need Python 3 and Node.js.
 ```sh
 python build.py   # writes themes/, worlds/, theme-meta.json and the settings in package.json; checks contrast
 node test.js      # checks the patch is reversible and every machine gets its CSS
+python tools/test_palette.py   # checks palette extraction on an image with a known answer
 npx @vscode/vsce package
 code --install-extension prime-stream-theme-*.vsix
 ```
@@ -122,10 +138,12 @@ How the pieces fit together is described in [ARCHITECTURE.md](ARCHITECTURE.md). 
 
 ## Credits
 
-- Glass TTY VT220 by Viacheslav Slavinsky, public domain
 - Departure Mono by Helena Zhang, SIL Open Font License 1.1
 - PxPlus IBM VGA 9x16 from the Ultimate Oldschool PC Font Pack by VileR, CC BY-SA 4.0
 - Share Tech Mono by Carrois Apostrophe, SIL Open Font License 1.1
+- VT323 by Peter Hull, SIL Open Font License 1.1
+- Kode Mono by Isa Ozler, SIL Open Font License 1.1
+- Martian Mono by Evil Martians, SIL Open Font License 1.1
 
 The fonts are downloaded from their official sources by the install scripts and are not stored in this repository.
 
